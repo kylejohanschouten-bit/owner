@@ -1,0 +1,5 @@
+{"sounds": [
+  {"name": "bed", "want": "a big fire crackling with a low rumble, 4 seconds, no loop"},
+  {"name": "swing", "want": "a heavy whoosh of a huge metal blade swung, 0.6 seconds"},
+  {"name": "impact", "want": "a heavy metal crash, a huge steel slam"}
+]}

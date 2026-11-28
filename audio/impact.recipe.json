@@ -1,0 +1,6 @@
+{"name": "giant_metal_slam", "says": "a giant steel blade slamming down", "space": "hall",
+ "layers": [
+  {"sound": "metal/drop", "pitch": -10, "gain": 0},
+  {"sound": "boom/wide", "gain": -5},
+  {"source": "sine", "hz": 45, "dur": 0.9, "decay": 0.8, "gain": -8},
+  {"source": "noise", "color": "brown", "dur": 2.0, "lowpass": 180, "decay": 1.6, "gain": -14}]}
