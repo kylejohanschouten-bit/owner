@@ -1,132 +1,143 @@
 # owner
 
-How to make a short, original robot-battle video in the look of
-[this reference](https://www.youtube.com/watch?v=5hWgAEELzT0)
-(an 18-min Skibidi Toilet fan episode, 2.5M views).
+A recipe for a short original robot-fight video with the look of
+[this reference](https://www.youtube.com/watch?v=5hWgAEELzT0).
 
-**We copy the look and the editing. We do NOT copy the characters, names or story.**
-Those belong to someone else. Our robots, names and plot are our own.
+Copy the look and the editing. Don't copy its characters, names or story (Skibidi Toilet belongs to someone else).
 
----
-
-## 1. What the reference actually does
-
-Studied frame by frame (storyboard, every cut, first and last 3 s, captions).
-
-| Part | What it is |
-|---|---|
-| Format | 16:9, 1080p, 18 min, about 64 hard cuts |
-| Style | 3D (Source Filmmaker / Blender look), giant robots fighting in a burning city |
-| Light | Almost black scenes. Each side has ONE glow colour: **red** (enemy), **purple/blue** (hero tech), **yellow** (hero upgrade). Glow comes from strips, eyes, cores and weapons |
-| Air | Thick orange-red smoke and fog, floating embers, lava cracks in the ground, a dark red sky |
-| Post | Heavy bloom (glow spills past the edges), lens dirt, slight film grain |
-| Hits | A big hit = full-screen **white flash** for 2-6 frames, then cut |
-| Transitions | **TV static / scanline glitch** between scenes (fits the "TV robot" theme) |
-| Camera | Low angles looking up at the robots (makes them huge), slow push-ins, shaky cam on hits |
-| Dialogue | No voice acting. Lines are in the subtitle track as `[NAME]` + text. Angry lines in ALL CAPS |
-| Opening | 3 s black card with a small credit line |
-| Ending | Fade to TV static |
-
-**What we fix for a Short:** the reference opens on 3 s of black. On Shorts that kills it.
-We open on the hit.
+Everything below was measured from the video or checked by hand. Where a number is a starting guess, it says so.
 
 ---
 
-## 2. Our version (the plan)
+## 1. The reference, measured
 
-- **Length:** 45 s, **9:16 vertical**, 1080x1920, 30 fps (= 1,350 frames).
-- **Characters (original):**
-  - **VOLT** - hero robot with a CRT screen for a head, **yellow** glow.
-  - **WARDEN** - enemy giant, horned, **red** glow.
-  - Optional third: **ECHO**, small drone sidekick, **purple** glow.
-- **Story in 6 shots:**
+Source: 1,101 s, 1080p, 16:9. Frames sampled every 92 s, colours read from the pixels.
 
-| # | Time | Shot | Caption |
+| Frame | Average colour | Brightest 5% (the glow) | Near-black pixels |
 |---|---|---|---|
-| 1 | 0-3 s | WARDEN's fist slams into camera, **white flash** | - |
-| 2 | 3-10 s | Low angle: VOLT stands up in the smoke, screen-face flickers on | `[VOLT] YOU MISSED.` |
-| 3 | 10-18 s | WARDEN charges a red beam, embers swirl | `[WARDEN] THIS TIME YOU DON'T GET UP.` |
-| 4 | 18-28 s | Beam vs. yellow shield clash, shaky cam, 2 white flashes | `[ECHO] VOLT, THE CORE!` |
-| 5 | 28-38 s | VOLT's chest core powers up, punches through, explosion | `[VOLT] WOMP WOMP.` |
-| 6 | 38-45 s | Wide shot: WARDEN falls into lava, glitch to TV static, title card | `TO BE CONTINUED` |
+| 46 s, red robot close-up | `#30171d` | `#772424` | 37% |
+| 229 s, purple tech room | `#2d125a` | `#b86bee` | 32% |
+| 321 s, yellow beams | `#503816` | `#fcf267` | 19% |
+| 505 s, red robot in smoke | `#2c0e12` | `#911e23` | 78% |
+| 688 s, red fire trail | `#54140d` | `#df3f13` | 31% |
+| 963 s, yellow hero | `#3e2d17` | `#e2de5f` | 47% |
+
+What that means:
+- **About a third of every frame is near-black.** The robots are dark shapes. Only their light strips glow.
+- **Each faction has one glow colour:** red `#911e23`–`#df3f13`, purple `#b86bee`, yellow `#e2de5f`–`#fcf267`. They never mix on one robot.
+- **The air is warm.** Even the dark parts lean red-brown (`#2c0e12`, `#32170c`), from orange fog.
+- **Hits blow out to pure white** (`#fefefe` at 413 s). 9 of the 24 sampled cut frames are mostly white, and 3 more are white static.
+- **Scene changes use TV static / scanlines** (seen at 62 s, 422 s, 586 s, 621 s, and the last 4 s).
+- **Cuts:** 64 hard cuts found. They bunch up in fights: 7 cuts in 12 s at 697–709 s, about 1.7 s per shot.
+- **Dialogue** is in YouTube's subtitle track (`[NAME]` + line). There's no voice acting. Robot lines are in CAPS.
+- **Opening:** 3 s of black with a small credit. Too slow for a Short, so we drop it.
+
+The source frames used for this are not in the repo. To redo them, run the `watch-video` skill on the link.
 
 ---
 
-## 3. Tools (all free, all on this PC)
+## 2. Assets (checked, free, licence noted)
 
-| Job | Tool |
-|---|---|
-| 3D scenes, robots, lighting, render | **Blender 4.x, EEVEE** (fast; bloom + volumetrics built in) |
-| Robot models | Sketchfab (CC-BY / CC0 mech models) or kitbash from Poly Haven / BlendSwap parts. Check the licence. Reject low-poly or AI junk |
-| Sky, smoke, lava textures | Poly Haven (CC0) via the `asset-forge` skill |
-| Captions, static glitch, flashes, grade, final cut | **HyperFrames** (`npx hyperframes render`, free, local) |
-| Sound (impacts, beams, static, rumble) | `earshot` skill (free); music only from a free/licensed source |
+### Robot models (Sketchfab, CC Attribution: credit the author in the description)
+Out of 30 search results, 8 were looked at. These 2 passed:
 
-Paid things (cloud render, paid models): ask Kyle first.
+| Use | Model | Author | Faces | Why |
+|---|---|---|---|---|
+| Hero | [Yellow Heavy Robot 8K](https://sketchfab.com/3d-models/8fe08c70a9e1479e8d35d47e68b15afc) | Martark | 128k | Worn, real PBR detail, heavy build, 8K textures |
+| Enemy | [Animated Mech – Marceline Sentinel Armor](https://sketchfab.com/3d-models/9f169c3bcc61445993bf0ce269edc863) | RainOnTheMoon | 70k | Big walker, already has 2 animations |
 
----
+Rejected: Titan Mech 01 and Giant Robot (toy-like, cartoon shading), Robot RK11 (too thin and small-scale), steampunk robots (wrong era), Cyber Samurai (human-sized), Ion and Chappie (copies of characters from a game and a film).
 
-## 4. Step by step
+**Limits:**
+- Sketchfab downloads need a login. Kyle downloads them as `.blend` or `.glb` into `assets/models/`.
+- Neither model has glow strips. We add them (step 4.2).
+- Only the enemy has animation. The hero needs a simple rig.
 
-### Step 1 - Blender scene setup
-1. New scene, **EEVEE**. Output 1080x1920, 30 fps.
-2. **World:** almost black, a dark red tint (`#1a0503`). Strength 0.2.
-3. **Fog:** a big cube around the set with a **Volume Scatter** shader, colour `#ff5a1f`, density 0.02-0.05. Turn on *Volumetrics* in the render settings.
-4. **Ground:** rocky plane + an emission lava-crack texture (`#ff3300`, strength 5-10).
-5. **Embers:** a particle system of tiny emission spheres (orange), slow rise and drift.
-6. **Bloom:** in EEVEE Next use the compositor **Glare** node (Fog Glow, threshold 0.8). In older EEVEE turn on *Bloom* (intensity 0.3, radius 7).
+### Ground and sky (Poly Haven, CC0, no login: use the `asset-forge` skill)
+- Ground: `burned_ground_01`, `cracked_red_ground`, `rock_ground_02`
+- Lava cracks: Poly Haven has **no lava texture**. Use an emission mask driven by the cavity map of `cracked_red_ground`.
+- Sky light: `kloppenheim_07_puresky` (overcast night). Strength very low, tinted red. It only gives soft fill light.
 
-### Step 2 - Robots
-1. Import or kitbash VOLT and WARDEN. Keep the body materials **dark and rough** (base colour near black, roughness 0.6).
-2. Add **emission strips** only where the glow goes: eyes, chest core, arm lines, weapon. One colour per robot (yellow / red / purple), strength 20-50.
-3. Rig simply: Rigify or a basic armature. Fist, arm, head and core are all the animation you need.
-4. Animate heavy: slow wind-up, fast hit, small bounce back.
-
-### Step 3 - Camera
-- Lens 24-35 mm, camera **low**, looking up.
-- Slow push-in on dialogue shots.
-- On every hit: 6-10 frames of camera shake (Noise modifier on the camera's location and rotation curves). Set a fixed noise *phase* so every render matches.
-
-### Step 4 - Render
-- Render each shot to a PNG sequence: `renders/shot01/####.png` and so on.
-- EEVEE at this size: about 2-10 s per frame, so about 1-4 hours for all 1,350 frames.
-- Run renders in the background, one shot at a time, and check the first frames before running the whole thing.
-
-### Step 5 - Finish in HyperFrames
-In a HyperFrames project:
-1. Place the 6 shots in order on the timeline.
-2. **White flash:** a full-white layer, opacity 1 → 0 over 3-4 frames, on every hit (shots 1, 4, 5).
-3. **TV static:** a noise/scanline overlay for 6-10 frames between shots 3→4 and at the end (use the registry's glitch/CRT block: `hyperframes add` + search "glitch" / "crt").
-4. **Captions:** burned in (Shorts viewers often watch muted).
-   - Bold condensed font, white, black outline. Speaker name small above in that robot's glow colour.
-   - Angry lines in CAPS. Each line pops in fast (scale 0.9 → 1 over 4 frames).
-5. **Grade:** lift the reds and oranges, crush the blacks, add light film grain and lens dirt.
-6. **Sound:** a deep boom + sub-bass hit on every white flash, beam charge whine, static crackle on transitions, low rumble bed.
-7. Render: `npx hyperframes render`.
-
-### Step 6 - Check before posting
-Put our frames side by side with the reference storyboard and compare:
-- [ ] Blacks as deep? Glow as strong?
-- [ ] One colour per robot, nothing muddy?
-- [ ] Fog and embers in every shot?
-- [ ] A white flash on every big hit?
-- [ ] Hook in the first second (no black opening)?
-- [ ] Captions readable on a phone, muted?
-- [ ] Nothing from Skibidi Toilet (names, faces, toilets, songs)?
-
-Fix the worst gap first and render again.
+### Sound
+`earshot` skill: impacts, beam charge, metal stomps, static crackle, low rumble.
 
 ---
 
-## 5. Folder layout
+## 3. The short
+
+- 9:16, 1080x1920, 30 fps, about 45 s.
+- Opens straight on a hit. No black opening.
+- Same story shape as the reference, but ours: two robots, the hero gets knocked down, powers up in their glow colour, wins with one big hit, glitch-out ending.
+- Names, lines and designs are ours. Decide them before building. Nothing from Skibidi Toilet: no toilets, TV/camera/speaker heads, songs or names.
+
+| # | Length | Shot |
+|---|---|---|
+| 1 | 2 s | Enemy hit lands on camera → white flash |
+| 2 | 7 s | Low angle, hero gets up in the smoke, glow turns on |
+| 3 | 8 s | Enemy charges its weapon, embers swirl |
+| 4 | 10 s | Clash. Cuts every ~1.7 s (the reference's fight pace), 2 white flashes |
+| 5 | 10 s | Hero's core powers up, finishing hit |
+| 6 | 8 s | Wide shot, enemy falls, static glitch, end card |
+
+---
+
+## 4. Build steps
+
+### 4.1 Blender scene (EEVEE)
+1. Output 1080x1920, 30 fps. Colour management: AgX, look "Punchy".
+2. World: the HDRI above at strength ~0.05 (starting guess), tinted red.
+3. Fog: a volume cube with Principled Volume, colour about `#54140d`, density ~0.03 (starting guess). Tune it until ~30–40% of the frame reads near-black, like the reference.
+4. Ground: the Poly Haven textures + the lava emission mask (`#df3f13`).
+5. Embers: a particle system of small emission spheres (`#df3f13`), slow rise.
+
+### 4.2 Robots
+1. Import the models. Darken the base colour until only the glow parts read in the fog.
+2. Add emission only on eyes, core, arm seams and weapon. Use the measured colours: hero yellow `#e2de5f`, enemy red `#911e23`. Start emission strength high (~20) and tune it against the reference frames.
+3. Hero: Rigify or a basic armature (arms, head, core). Enemy: use its own animations, then add hit reactions.
+
+### 4.3 Camera
+- Low and looking up, lens 24–35 mm.
+- Hits: shake for 6–10 frames (Noise modifier with a fixed phase, so renders match).
+
+### 4.4 Render
+- One PNG sequence per shot: `renders/shotNN/####.png`.
+- Test-render 1 frame per shot first and time it. Then estimate the full render before starting it.
+
+### 4.5 Finish (HyperFrames, local render)
+1. Shots in order.
+2. White flash on every hit: a white layer, opacity 1 → 0. Match the hold length to the reference's flash frames.
+3. TV static between shots 3→4 and at the end: a CRT/glitch block from the registry (`hyperframes add`).
+4. Captions burned in (Shorts are watched muted): white, black outline, speaker name in its robot's glow colour, robot lines in CAPS.
+5. Sound from `earshot`. A boom on every flash.
+6. `npx hyperframes render`
+
+---
+
+## 5. Done means
+
+Put our frames side by side with the reference frames listed in section 1.
+- [ ] Near-black share 30–50% per frame (measure it the same way)
+- [ ] Glow colours within the measured ranges, one per robot
+- [ ] Dark areas lean red-brown, not grey
+- [ ] Every big hit goes to pure white
+- [ ] Fight cuts ~1.7 s
+- [ ] First second has action
+- [ ] Captions readable on a phone
+- [ ] Credit lines for both CC-BY models in the video description
+- [ ] Nothing from Skibidi Toilet
+
+Fix the worst gap, render again, compare again.
+
+---
+
+## Folders
 
 ```
-owner/
-  README.md          this guide
-  blender/           .blend files, one per shot
-  assets/            models and textures (with licence notes)
-  renders/shotNN/    PNG sequences
-  edit/              HyperFrames project (captions, flashes, static, grade)
-  audio/             sound effects and music
-  out/               final mp4
+assets/models/    downloaded robots (+ licence.txt with credit lines)
+assets/textures/  Poly Haven
+blender/          one .blend per shot
+renders/shotNN/   PNG sequences
+edit/             HyperFrames project
+audio/            sounds
+out/              final mp4
 ```
